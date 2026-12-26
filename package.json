@@ -1,0 +1,31 @@
+{
+  "name": "skillswap-monorepo",
+  "version": "1.0.0",
+  "description": "SkillSwap – AI-Powered Skill Exchange & Collaborative Learning Platform",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "node start-all.js",
+    "start": "node start-all.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:ai": "python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload --app-dir ai-service",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed"
+  },
+  "keywords": [
+    "skill-exchange",
+    "peer-to-peer-learning",
+    "ai-matching",
+    "credit-economy",
+    "react",
+    "nodejs",
+    "fastapi"
+  ],
+  "author": "SkillSwap Team",
+  "license": "MIT"
+}

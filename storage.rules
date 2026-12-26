@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// SkillSwap Firebase Storage Security Rules
+// Deploy in Firebase Console -> Storage -> Rules, or via: firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidFileSize(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/(png|jpeg|jpg|webp|gif)');
+    }
+
+    function isDocument() {
+      return request.resource.contentType.matches('application/pdf')
+        || request.resource.contentType.matches('text/plain');
+    }
+
+    // User-scoped uploads: avatars, resumes, certificates, resources
+    match /avatars/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && isImage() && isValidFileSize(5);
+    }
+
+    match /resumes/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isDocument() && isValidFileSize(10);
+    }
+
+    match /resources/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && (isImage() || isDocument()) && isValidFileSize(15);
+    }
+
+    match /certificates/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && (isImage() || isDocument()) && isValidFileSize(5);
+    }
+
+    // Deny all other paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

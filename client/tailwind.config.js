@@ -1,0 +1,103 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        neo: {
+          yellow: '#FFDE59',
+          blue: '#2563EB',
+          orange: '#FF5722',
+          cream: '#FAF8F5',
+          dark: '#111111',
+          gray: '#E5E2DC',
+        },
+        brand: {
+          50: '#eef2ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca',
+          800: '#3730a3',
+          900: '#312e81',
+          950: '#1e1b4b',
+        },
+        credit: {
+          50: '#ecfdf5',
+          100: '#d1fae5',
+          200: '#a7f3d0',
+          300: '#6ee7b7',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+          700: '#047857',
+        },
+        jade: {
+          50: '#f3f9f4',
+          100: '#eef6e3',
+          200: '#d7eedb',
+          300: '#b7d98e',
+          400: '#7fbf9a',
+          500: '#4da679',
+          600: '#2d8a5e',
+          700: '#236b49',
+          800: '#1b5239',
+          900: '#16432f',
+          950: '#0b261a',
+        },
+        skyline: {
+          50: '#f0f9fb',
+          100: '#cfe9f0',
+          200: '#a3d6e3',
+          300: '#6ebed1',
+          400: '#38a0bb',
+          500: '#1f839d',
+          600: '#19697f',
+        },
+        jadesky: {
+          bg: '#cfe9f0',
+          ivory: '#eef6e3',
+          leaf: '#b7d98e',
+          mint: '#7fbf9a',
+          deep: '#1b4332',
+        },
+        surface: {
+          light: '#f8fafc',
+          dark: '#090d16',
+          card: '#ffffff',
+          'card-dark': '#0f172a',
+          border: '#e2e8f0',
+          'border-dark': '#1e293b',
+        }
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+      },
+      boxShadow: {
+        'neo-sm': '2px 2px 0px 0px #000000',
+        'neo': '4px 4px 0px 0px #000000',
+        'neo-lg': '6px 6px 0px 0px #000000',
+        'neo-xl': '8px 8px 0px 0px #000000',
+        'neo-2xl': '12px 12px 0px 0px #000000',
+        'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
+        'premium': '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
+        'glow': '0 0 20px -5px rgba(99, 102, 241, 0.3)',
+        'credit-glow': '0 0 20px -5px rgba(16, 185, 129, 0.35)',
+        'jade-glow': '0 0 25px -5px rgba(127, 191, 154, 0.45)',
+        'sky-glow': '0 0 25px -5px rgba(207, 233, 240, 0.65)',
+      },
+      animation: {
+        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      }
+    },
+  },
+  plugins: [],
+}

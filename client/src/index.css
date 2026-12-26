@@ -1,0 +1,131 @@
+@tailwind components;
+@tailwind base;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 97%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --primary: 48 100% 67%;
+    /* Neo Yellow */
+    --primary-foreground: 0 0% 0%;
+    --credit: 142 76% 36%;
+    --credit-foreground: 0 0% 100%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 0 0% 40%;
+    --border: 0 0% 0%;
+  }
+
+  body {
+    @apply text-slate-950 font-sans antialiased;
+    background-color: #FAF8F5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #FFDE59;
+    color: #000000;
+  }
+}
+
+/* Custom Sleek Neo-Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+  border-left: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+  border: 1px solid #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFDE59;
+}
+
+/* Neo-Brutalist Utility Classes */
+.neo-box {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-box-lg {
+  background: #FFFFFF;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+}
+
+.neo-box-yellow {
+  background: #FFDE59;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-box-blue {
+  background: #2563EB;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-btn {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #FAF8F5 25%, #E5E2DC 50%, #FAF8F5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

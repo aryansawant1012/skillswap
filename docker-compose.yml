@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # 1. MongoDB Database (internal network only, authentication enabled)
+  mongodb:
+    image: mongo:7.0
+    container_name: skillswap-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_DATABASE: skillswap_db
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Set MONGO_ROOT_USER in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in .env}
+    expose:
+      - "27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - skillswap-network
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u \"$MONGO_INITDB_ROOT_USERNAME\" -p \"$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Python FastAPI AI Microservice (internal network only, shared secret protected)
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: skillswap-ai-service
+    restart: always
+    expose:
+      - "8000"
+    environment:
+      - PORT=8000
+      - AI_INTERNAL_SECRET=${AI_INTERNAL_SECRET:?Set AI_INTERNAL_SECRET in .env}
+      - ALLOWED_ORIGINS=http://server:5000
+    networks:
+      - skillswap-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # 3. Node.js Express API Gateway & WebSocket Server
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: skillswap-server
+    restart: always
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017/skillswap_db?authSource=admin
+      - CLIENT_URL=${CLIENT_URL:-http://localhost:5173}
+      - AI_SERVICE_URL=http://ai-service:8000
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET in .env}
+      - AI_INTERNAL_SECRET=${AI_INTERNAL_SECRET:?Set AI_INTERNAL_SECRET in .env}
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-aryan-ed59d}
+    networks:
+      - skillswap-network
+
+  # 4. Vite React Frontend Client
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    container_name: skillswap-client
+    restart: always
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+    networks:
+      - skillswap-network
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  skillswap-network:
+    driver: bridge
