@@ -1,16 +1,16 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+﻿import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCmIVmZ3Dqe6UmuAW9cTbgPHSZejUeFO08",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "aryan-ed59d.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "aryan-ed59d",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "aryan-ed59d.firebasestorage.app",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "565980306733",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:565980306733:web:51589d6cb9791d7754c7a4",
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-VJWXBE6HWQ"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || '',
 };
 
 // Initialize Firebase safely (avoid multiple initializations)
@@ -38,8 +38,8 @@ export const storage = getStorage(app);
 export const uploadFileToFirebase = async (file: File, folder = 'uploads'): Promise<string> => {
   const timestamp = Date.now();
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-  const storageRef = ref(storage, `${folder}/${timestamp}_${sanitizedName}`);
-  
+  const storageRef = ref(storage, ${folder}/_);
+
   const snapshot = await uploadBytes(storageRef, file);
   const downloadUrl = await getDownloadURL(snapshot.ref);
   return downloadUrl;
@@ -49,4 +49,3 @@ export const uploadFileToFirebase = async (file: File, folder = 'uploads'): Prom
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
-

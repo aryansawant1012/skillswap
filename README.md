@@ -152,3 +152,11 @@ skillswap/
 ## License
 
 MIT
+
+## Protecting Your Credentials
+
+Hardcoded Firebase fallback keys have been removed from the source code. Before running the client locally:
+
+1. Copy `client/.env.example` to `client/.env` (never commit `.env` files).
+2. Fill in your own `VITE_FIREBASE_*` project values.
+3. Restrict your Firebase Web API key by HTTP referrer in Google Cloud Console for production deployments.
